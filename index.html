@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAMPIR4D - Mystery Box Pemenang</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #0F0F1E 0%, #1A0033 50%, #2D0052 100%);
+            min-height: 100vh;
+            display: block;
+            padding: 20px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* ANIMATED BACKGROUND */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            z-index: 10;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        /* DASHBOARD */
+        .dashboard {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            border-radius: 28px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 16px 40px rgba(30, 41, 59, 0.12);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out 0.15s both;
+        }
+
+        .dashboard::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 10%, rgba(99, 102, 241, 0.12), transparent 50%),
+                        radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.10), transparent 45%);
+            pointer-events: none;
+        }
+
+        .dashboard-title {
+            position: relative;
+            z-index: 1;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #334155;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .dashboard-subtitle {
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748b;
+            letter-spacing: 0.3px;
+            text-transform: none;
+            white-space: nowrap;
+        }
+
+        .dash-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .dash-card {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(219, 234, 254, 1);
+            border-radius: 18px;
+            padding: 14px 14px;
+            box-shadow: 0 8px 16px rgba(30, 41, 59, 0.06);
+        }
+
+        .dash-label {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: #64748b;
+            margin-bottom: 6px;
+        }
+
+        .dash-value {
+            font-size: 18px;
+            font-weight: 900;
+            color: #0f172a;
+            letter-spacing: 0.2px;
+            line-height: 1.1;
+        }
+
+        .dash-value.mono {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .dash-foot {
+            position: relative;
+            z-index: 1;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(148, 163, 184, 0.35);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .dash-foot strong {
+            color: #334155;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: slideDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .brand-title {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FF1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.2));
+        }
+
+        .brand-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* LOGIN SECTION */
+        .login-section {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 35px;
+            padding: 40px 30px;
+            margin-bottom: 30px;
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.4),
+                inset 0 1px 1px rgba(255, 255, 255, 0.1),
+                0 0 30px rgba(255, 215, 0, 0.1);
+            animation: fadeInUp 0.8s ease-out;
+            border-image: linear-gradient(135deg, rgba(255, 215, 0, 0.5), rgba(255, 105, 180, 0.5)) 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.05) 50%, transparent 70%);
+            transform: translateX(-100%);
+            animation: shimmer 3s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-label {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 18px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            outline: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .input-field::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .input-field:focus {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 215, 0, 0.6);
+            box-shadow: 
+                0 0 20px rgba(255, 215, 0, 0.3),
+                inset 0 0 10px rgba(255, 215, 0, 0.1);
+        }
+
+        .input-field:focus-visible {
+            outline: 2px solid rgba(255, 215, 0, 0.8);
+            outline-offset: 2px;
+        }
+
+        .error-message {
+            color: #FF6B6B;
+            font-size: 12px;
+            margin-top: 8px;
+            display: none;
+            animation: shake 0.4s ease-in-out;
+            font-weight: 600;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .btn-unlock {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF1493 100%);
+            color: #0F0F1E;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 10px 30px rgba(255, 215, 0, 0.4),
+                0 0 20px rgba(255, 105, 180, 0.2);
+            position: relative;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .btn-unlock::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-unlock:hover::before {
+            left: 100%;
+        }
+
+        .btn-unlock:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 15px 40px rgba(255, 215, 0, 0.6),
+                0 0 30px rgba(255, 105, 180, 0.3);
+        }
+
+        .btn-unlock:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-unlock:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .btn-unlock.is-loading {
+            letter-spacing: 1px;
+        }
+
+        /* MYSTERY BOX */
+        .mystery-box-container {
+            perspective: 1000px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            perspective-origin: center 40%;
+        }
+
+        .mystery-box {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: boxFloating 3s ease-in-out infinite;
+            cursor: pointer;
+            transition: filter 0.3s ease;
+            touch-action: none;
+            user-select: none;
+        }
+
+        .mystery-box:hover {
+            filter: drop-shadow(0 0 35px rgba(173, 120, 255, 0.5));
+        }
+
+        .mystery-box.dragging {
+            cursor: grabbing;
+        }
+
+        .box-cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(var(--box-rotate-x, -18deg)) rotateY(var(--box-rotate-y, 22deg));
+            transition: transform 0.25s ease-out;
+            animation: cubeIdleSpin 8s linear infinite;
+        }
+
+        .box-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.22), transparent 45%),
+                linear-gradient(135deg, #3a1a68 0%, #250f4e 45%, #120928 100%);
+            border: 2px solid rgba(180, 130, 255, 0.55);
+            border-radius: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 54px;
+            backdrop-filter: blur(20px);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.35),
+                inset 0 0 30px rgba(138, 43, 226, 0.25),
+                inset 0 -14px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .box-face::before {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            pointer-events: none;
+        }
+
+        .box-front::after,
+        .box-back::after {
+            content: '?';
+            position: absolute;
+            font-size: 86px;
+            font-weight: 900;
+            color: rgba(255, 220, 110, 0.85);
+            text-shadow: 0 0 16px rgba(255, 215, 0, 0.55);
+            opacity: 0.85;
+            transform: translateY(6px);
+            pointer-events: none;
+        }
+
+        .box-front { transform: translateZ(90px); }
+        .box-back { transform: rotateY(180deg) translateZ(90px); }
+        .box-right { transform: rotateY(90deg) translateZ(90px); }
+        .box-left { transform: rotateY(-90deg) translateZ(90px); }
+        .box-top { transform: rotateX(90deg) translateZ(90px); }
+        .box-bottom { transform: rotateX(-90deg) translateZ(90px); }
+
+        .box-face.side,
+        .box-face.top,
+        .box-face.bottom {
+            background:
+                linear-gradient(45deg, rgba(255, 215, 0, 0.18) 0 12%, transparent 12% 24%, rgba(255, 215, 0, 0.18) 24% 36%, transparent 36% 48%, rgba(255, 215, 0, 0.18) 48% 60%, transparent 60% 72%, rgba(255, 215, 0, 0.18) 72% 84%, transparent 84% 100%),
+                linear-gradient(135deg, #34175f, #170a34);
+        }
+
+        .box-ribbon-horizontal,
+        .box-ribbon-vertical {
+            position: absolute;
+            pointer-events: none;
+            z-index: 5;
+            background:
+                repeating-linear-gradient(45deg, #ffd447 0 10px, #1a1a1a 10px 20px);
+            box-shadow: 0 0 14px rgba(255, 212, 71, 0.45);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 240, 180, 0.6);
+        }
+
+        .box-ribbon-horizontal {
+            width: 70%;
+            height: 14px;
+            top: calc(50% - 7px);
+            left: 15%;
+        }
+
+        .box-ribbon-vertical {
+            width: 14px;
+            height: 70%;
+            left: calc(50% - 7px);
+            top: 15%;
+        }
+
+        .box-lock {
+            position: absolute;
+            width: 34px;
+            height: 28px;
+            border-radius: 10px;
+            background: linear-gradient(180deg, #ffe08a, #cc7a00);
+            bottom: 44px;
+            left: calc(50% - 17px);
+            z-index: 6;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        .box-lock::before {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 10px;
+            border-radius: 8px 8px 0 0;
+            border: 3px solid #ffd447;
+            border-bottom: none;
+            left: 50%;
+            top: -10px;
+            transform: translateX(-50%);
+        }
+
+        .box-seal {
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateZ(92px);
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffe67a, #ffb703 70%);
+            border: 2px solid rgba(255, 248, 220, 0.8);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            z-index: 8;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 34px;
+            font-weight: 900;
+            color: #5b2b00;
+        }
+
+        .box-spark {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 225, 130, 0.95);
+            box-shadow: 0 0 14px rgba(255, 215, 0, 0.9);
+            pointer-events: none;
+            z-index: 2;
+            animation: sparkPulse 2s ease-in-out infinite;
+        }
+
+        .box-spark.spark-1 { top: 14px; left: 22px; animation-delay: 0.2s; }
+        .box-spark.spark-2 { top: 38px; right: 18px; animation-delay: 0.8s; }
+        .box-spark.spark-3 { bottom: 22px; left: 26px; animation-delay: 1.4s; }
+
+        @keyframes sparkPulse {
+            0%, 100% { opacity: 0.3; transform: scale(0.7); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes boxFloating {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-14px) scale(1.01); }
+        }
+
+        @keyframes cubeIdleSpin {
+            0% { transform: rotateX(var(--box-rotate-x, -18deg)) rotateY(calc(var(--box-rotate-y, 22deg) - 8deg)); }
+            50% { transform: rotateX(calc(var(--box-rotate-x, -18deg) + 4deg)) rotateY(calc(var(--box-rotate-y, 22deg) + 8deg)); }
+            100% { transform: rotateX(var(--box-rotate-x, -18deg)) rotateY(calc(var(--box-rotate-y, 22deg) - 8deg)); }
+        }
+
+        .mystery-box.dragging .box-cube {
+            transition: none;
+            animation: none;
+        }
+
+        .mystery-box.opening {
+            animation: boxOpenPulse 0.75s ease-in-out;
+        }
+
+        .mystery-box.opening .box-cube {
+            animation: cubeOpenSpin 0.75s ease-in-out;
+        }
+
+        /* Lid animation (top face flips) */
+        .mystery-box.opening .box-top {
+            animation: lidOpen 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            transform-origin: 50% 100%;
+        }
+
+        @keyframes boxOpenPulse {
+            0% { transform: translateY(0) scale(1); }
+            35% { transform: translateY(-8px) scale(1.08); }
+            100% { transform: translateY(0) scale(1); }
+        }
+
+        @keyframes cubeOpenSpin {
+            0% { transform: rotateX(var(--box-rotate-x, -18deg)) rotateY(var(--box-rotate-y, 22deg)); }
+            40% { transform: rotateX(calc(var(--box-rotate-x, -18deg) + 18deg)) rotateY(calc(var(--box-rotate-y, 22deg) + 160deg)); }
+            100% { transform: rotateX(var(--box-rotate-x, -18deg)) rotateY(calc(var(--box-rotate-y, 22deg) + 320deg)); }
+        }
+
+        @keyframes lidOpen {
+            0% {
+                transform: rotateX(90deg) translateZ(90px);
+            }
+            55% {
+                transform: rotateX(145deg) translateZ(72px);
+            }
+            100% {
+                transform: rotateX(125deg) translateZ(85px);
+            }
+        }
+
+        .box-glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 25px;
+            background: radial-gradient(circle at 30% 30%, rgba(150, 70, 255, 0.45), transparent 65%);
+            animation: glowPulse 2s ease-in-out infinite;
+            pointer-events: none;
+            transform: translateZ(-35px) scale(1.15);
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+
+        /* WINNERS LIST */
+        .winners-section {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 35px;
+            padding: 30px;
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.4),
+                inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            animation: fadeInUp 1s ease-out 0.6s both;
+            border-image: linear-gradient(135deg, rgba(255, 105, 180, 0.5), rgba(255, 215, 0, 0.5)) 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .winners-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.05) 50%, transparent 70%);
+            transform: translateX(-100%);
+            animation: shimmer 3s infinite 0.5s;
+            pointer-events: none;
+        }
+
+        .winners-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #FFD700, #FF1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .winners-total {
+            text-align: center;
+            margin: -6px 0 18px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 13px;
+            letter-spacing: 0.4px;
+            font-weight: 700;
+        }
+
+        .winners-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .winners-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .winners-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .winners-list::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #FFD700, #FF1493);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .winner-item {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .winner-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+            pointer-events: none;
+        }
+
+        .winner-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 215, 0, 0.4);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+            transform: translateX(5px);
+        }
+
+        .winner-item:hover::before {
+            transform: translateX(100%);
+        }
+
+        .winner-rank {
+            font-size: 20px;
+            font-weight: 900;
+            min-width: 35px;
+            text-align: center;
+        }
+
+        .winner-rank.rank-1 { color: #FFD700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.6); }
+        .winner-rank.rank-2 { color: #C0C0C0; text-shadow: 0 0 8px rgba(192, 192, 192, 0.4); }
+        .winner-rank.rank-3 { color: #CD7F32; text-shadow: 0 0 8px rgba(205, 127, 50, 0.4); }
+        .winner-rank.rank-other { color: #FF1493; }
+
+        .winner-info {
+            flex: 1;
+            margin: 0 15px;
+        }
+
+        .winner-userid {
+            font-weight: 700;
+            font-size: 14px;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        .winner-date {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 3px;
+        }
+
+        .winner-prize {
+            font-weight: 800;
+            font-size: 15px;
+            color: #FFD700;
+            text-align: right;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        /* MODAL */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(30px);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 40px;
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.5),
+                inset 0 1px 1px rgba(255, 255, 255, 0.1),
+                0 0 40px rgba(255, 215, 0, 0.2);
+            animation: bounceIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            animation: glow 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes glow {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20%, 20%) scale(1.1); }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.4) rotateY(180deg);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateY(0deg);
+            }
+        }
+
+        .modal-emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 0.6s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .modal-title {
+            font-size: 28px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .modal-userid {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD700, #FF1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .modal-prize-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .modal-prize {
+            font-size: 52px;
+            font-weight: 900;
+            color: #FFD700;
+            margin-bottom: 30px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+            animation: pulse 0.8s ease-in-out infinite;
+        }
+
+        .redirect-countdown {
+            margin-top: -12px;
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        .redirect-countdown span {
+            color: #FFD700;
+            font-size: 18px;
+            margin: 0 4px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .modal-btn {
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #0F0F1E;
+            border: none;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+            margin-top: 15px;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.6);
+        }
+
+        .modal-btn:focus-visible {
+            outline: 2px solid rgba(255, 215, 0, 0.8);
+            outline-offset: 2px;
+        }
+
+        /* CONFETTI */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1999;
+        }
+
+        /* LOADING */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #FFD700;
+            animation: spin 0.8s linear infinite;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .login-hint {
+            margin-top: 12px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 12px;
+            letter-spacing: 0.3px;
+        }
+
+        .box-interaction-hint {
+            text-align: center;
+            color: rgba(255, 235, 170, 0.9);
+            margin-top: 12px;
+            font-size: 12px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            font-weight: 700;
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.35);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 480px) {
+            .brand-title {
+                font-size: 36px;
+                letter-spacing: 2px;
+            }
+
+            .login-section,
+            .winners-section {
+                padding: 25px 20px;
+                border-radius: 28px;
+            }
+
+            .modal-content {
+                padding: 35px 25px;
+                border-radius: 30px;
+            }
+
+            .modal-emoji {
+                font-size: 60px;
+            }
+
+            .modal-title {
+                font-size: 22px;
+            }
+
+            .modal-userid {
+                font-size: 24px;
+            }
+
+            .modal-prize {
+                font-size: 40px;
+            }
+        }
+
+        /* AURORA EFFECT */
+        .aurora {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent 0%,
+                rgba(255, 215, 0, 0.05) 25%,
+                rgba(255, 105, 180, 0.05) 50%,
+                rgba(147, 112, 219, 0.05) 75%,
+                transparent 100%
+            );
+            animation: auroraFlow 8s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes auroraFlow {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* WHITE THEME OVERRIDES */
+        body {
+            background: linear-gradient(160deg, #ffffff 0%, #f7f9ff 45%, #eef3ff 100%);
+            color: #1e293b;
+        }
+
+        .star {
+            background: rgba(120, 145, 190, 0.45);
+        }
+
+        .aurora {
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(37, 99, 235, 0.08) 30%,
+                rgba(168, 85, 247, 0.08) 60%,
+                transparent 100%
+            );
+        }
+
+        .brand-title {
+            background: linear-gradient(135deg, #1d4ed8, #7c3aed, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            filter: none;
+        }
+
+        .brand-subtitle,
+        .login-label,
+        .login-hint,
+        .box-interaction-hint {
+            color: #475569;
+            text-shadow: none;
+        }
+
+        .login-section,
+        .winners-section,
+        .modal-content {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            box-shadow:
+                0 16px 40px rgba(30, 41, 59, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .input-field {
+            background: #ffffff;
+            border-color: #cbd5e1;
+            color: #0f172a;
+        }
+
+        .input-field::placeholder {
+            color: #94a3b8;
+        }
+
+        .input-field:focus {
+            background: #ffffff;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+        }
+
+        .btn-unlock {
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 60%, #7c3aed 100%);
+            color: #ffffff;
+            box-shadow: 0 12px 26px rgba(79, 70, 229, 0.28);
+        }
+
+        .btn-unlock:hover {
+            box-shadow: 0 16px 32px rgba(79, 70, 229, 0.35);
+        }
+
+        .winners-title {
+            background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .winners-total,
+        .winner-userid,
+        .winner-date {
+            color: #334155;
+        }
+
+        .winner-item {
+            background: #ffffff;
+            border-color: #dbeafe;
+            box-shadow: 0 8px 16px rgba(30, 41, 59, 0.06);
+        }
+
+        .winner-item:hover {
+            background: #f8faff;
+            border-color: #93c5fd;
+            box-shadow: 0 12px 22px rgba(37, 99, 235, 0.15);
+        }
+
+        .winner-prize {
+            color: #2563eb;
+            text-shadow: none;
+        }
+
+        .modal {
+            background: rgba(15, 23, 42, 0.26);
+            backdrop-filter: blur(6px);
+        }
+
+        .modal-title,
+        .modal-prize-label,
+        .redirect-countdown {
+            color: #334155;
+        }
+
+        .modal-userid {
+            background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-prize {
+            color: #1d4ed8;
+            text-shadow: none;
+        }
+
+        .redirect-countdown span {
+            color: #7c3aed;
+        }
+
+        .loading {
+            border-color: rgba(100, 116, 139, 0.25);
+            border-top-color: #4f46e5;
+        }
+
+        .box-glow {
+            background: radial-gradient(circle at 30% 30%, rgba(99, 102, 241, 0.25), transparent 70%);
+        }
+
+        /* RETRO CRATE BOX OVERRIDES */
+        .mystery-box:hover {
+            filter: drop-shadow(0 12px 24px rgba(180, 100, 20, 0.25));
+        }
+
+        .box-face {
+            background:
+                linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 6%, transparent 6% 32%, rgba(255, 255, 255, 0.08) 32% 38%, transparent 38% 64%, rgba(255, 255, 255, 0.08) 64% 70%, transparent 70% 100%),
+                linear-gradient(180deg, #d88b36 0%, #b96724 50%, #8c4618 100%);
+            border: 4px solid #6e3411;
+            border-radius: 18px;
+            box-shadow:
+                inset 0 3px 0 rgba(255, 221, 160, 0.45),
+                inset 0 -12px 0 rgba(87, 39, 12, 0.28),
+                0 18px 28px rgba(104, 54, 15, 0.18);
+            backdrop-filter: none;
+        }
+
+        .box-face::before {
+            inset: 12px;
+            border-radius: 10px;
+            border: 4px solid rgba(112, 52, 17, 0.6);
+            box-shadow: inset 0 0 0 2px rgba(255, 213, 144, 0.2);
+        }
+
+        .box-front::after,
+        .box-back::after {
+            content: '?';
+            font-size: 94px;
+            font-weight: 900;
+            font-family: Impact, Haettenschweiler, 'Arial Black', sans-serif;
+            color: #ffe15a;
+            -webkit-text-stroke: 4px #7a2809;
+            text-shadow: 4px 4px 0 #a74212;
+            opacity: 1;
+            transform: translateY(2px) rotate(-6deg);
+        }
+
+        .box-face.side,
+        .box-face.top,
+        .box-face.bottom {
+            background:
+                linear-gradient(90deg, rgba(255, 230, 180, 0.06) 0 10%, transparent 10% 45%, rgba(255, 230, 180, 0.06) 45% 55%, transparent 55% 90%, rgba(255, 230, 180, 0.06) 90% 100%),
+                linear-gradient(180deg, #c6782d 0%, #a5571f 50%, #7e3d15 100%);
+        }
+
+        .box-ribbon-horizontal,
+        .box-ribbon-vertical {
+            background: linear-gradient(180deg, #6e3411, #4f240c);
+            border: 3px solid rgba(255, 212, 138, 0.18);
+            border-radius: 4px;
+            box-shadow: inset 0 2px 0 rgba(255, 224, 167, 0.18);
+        }
+
+        .box-ribbon-horizontal {
+            height: 16px;
+        }
+
+        .box-ribbon-vertical {
+            width: 16px;
+        }
+
+        .box-lock {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: linear-gradient(180deg, #ffe17a, #d68d24);
+            border: 3px solid #8a4a11;
+            box-shadow:
+                inset 0 2px 0 rgba(255, 243, 190, 0.6),
+                0 5px 0 rgba(120, 61, 14, 0.35);
+        }
+
+        .box-lock::before {
+            width: 16px;
+            height: 12px;
+            border: 4px solid #8a4a11;
+            border-bottom: none;
+            top: -13px;
+        }
+
+        .box-seal {
+            width: 0;
+            height: 0;
+            border: none;
+            box-shadow: none;
+            opacity: 0;
+        }
+
+        .box-spark {
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 209, 84, 0.9);
+            box-shadow: 0 0 12px rgba(255, 188, 55, 0.7);
+        }
+
+        .box-glow {
+            background: radial-gradient(circle at 50% 55%, rgba(255, 196, 87, 0.2), transparent 68%);
+        }
+
+        .box-interaction-hint {
+            color: #9a5b1d;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .crate-piece {
+            position: fixed;
+            width: 22px;
+            height: 10px;
+            background: linear-gradient(180deg, #c97a2e 0%, #8b4b16 100%);
+            border-radius: 2px;
+            box-shadow: 0 4px 8px rgba(88, 46, 14, 0.45);
+            pointer-events: none;
+            z-index: 1998;
+            transform-origin: center;
+            animation: crateBurst 0.7s ease-out forwards;
+        }
+
+        @keyframes crateBurst {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            70% {
+                opacity: 1;
+                transform: translate(var(--dx, 40px), var(--dy, -40px)) scale(1.05) rotate(var(--rot, 40deg));
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(var(--dx, 40px) * 1.4), calc(var(--dy, -40px) * 1.4)) scale(0.9) rotate(calc(var(--rot, 40deg) * 1.3));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="aurora"></div>
+    <div class="stars" id="starContainer"></div>
+
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="brand-title">MAMPIR4D</div>
+            <div class="brand-subtitle">✨ Mystery Box Hunter ✨</div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div class="dashboard" id="dashboard">
+            <div class="dashboard-title">
+                <span>📊 Dashboard</span>
+                <span class="dashboard-subtitle" id="dashUpdatedAt">Updated: -</span>
+            </div>
+
+            <div class="dash-grid">
+                <div class="dash-card">
+                    <div class="dash-label">Total Player</div>
+                    <div class="dash-value mono" id="dashTotalPlayers">0</div>
+                </div>
+                <div class="dash-card">
+                    <div class="dash-label">Total Winner</div>
+                    <div class="dash-value mono" id="dashTotalWinners">0</div>
+                </div>
+                <div class="dash-card">
+                    <div class="dash-label">Total Kemenangan</div>
+                    <div class="dash-value" id="dashTotalPayout">Rp0</div>
+                </div>
+                <div class="dash-card">
+                    <div class="dash-label">Biggest Win</div>
+                    <div class="dash-value" id="dashBiggestWin">Rp0</div>
+                </div>
+            </div>
+
+            <div class="dash-foot">
+                <div>Last Winner: <strong id="dashLastWinner">-</strong></div>
+                <div>Today: <strong id="dashTodayWinners">0</strong></div>
+            </div>
+        </div>
+
+        <!-- LOGIN SECTION -->
+        <div class="login-section">
+            <label class="login-label">📱 Masukkan User ID</label>
+            <div class="input-wrapper">
+                <input 
+                    type="text" 
+                    id="userIdInput" 
+                    class="input-field" 
+                    placeholder="Contoh: HUNTER91" 
+                    maxlength="20"
+                >
+                <div class="error-message" id="errorMessage"></div>
+            </div>
+            <button class="btn-unlock" onclick="unlockBox()">🔓 Buka Kotak Misteri</button>
+            <div class="login-hint">Setiap User ID hanya bisa membuka 1 kotak.</div>
+        </div>
+
+        <!-- MYSTERY BOX -->
+        <div class="mystery-box-container">
+            <div class="mystery-box" id="mysteryBox">
+                <div class="box-glow"></div>
+                <div class="box-cube" id="boxCube">
+                    <div class="box-face box-front"></div>
+                    <div class="box-face box-back"></div>
+                    <div class="box-face box-right side"></div>
+                    <div class="box-face box-left side"></div>
+                    <div class="box-face box-top top"></div>
+                    <div class="box-face box-bottom bottom"></div>
+                    <div class="box-ribbon-horizontal"></div>
+                    <div class="box-ribbon-vertical"></div>
+                    <div class="box-lock"></div>
+                    <div class="box-seal">?</div>
+                    <div class="box-spark spark-1"></div>
+                    <div class="box-spark spark-2"></div>
+                    <div class="box-spark spark-3"></div>
+                </div>
+            </div>
+            <div class="box-interaction-hint">Mystery box: sentuh / drag untuk putar 3D</div>
+        </div>
+
+        <!-- WINNERS SECTION -->
+        <div class="winners-section">
+            <div class="winners-title">🏆 Pemenang Hari Ini</div>
+            <div class="winners-total" id="totalWinnerAmount">Total Kemenangan: Rp0</div>
+            <div class="winners-list" id="winnersList"></div>
+        </div>
+    </div>
+
+    <!-- WIN MODAL -->
+    <div class="modal" id="winModal">
+        <div class="modal-content">
+            <div class="modal-emoji" id="modalEmoji">🎉</div>
+            <div class="modal-title">Selamat!</div>
+            <div class="modal-userid" id="modalUserID">USER123</div>
+            <div class="modal-prize-label">Anda Memenangkan</div>
+            <div class="modal-prize" id="modalPrizeAmount">Rp 100.000</div>
+            <div class="redirect-countdown" id="redirectCountdown">Akan diarahkan dalam <span>20</span> detik...</div>
+            <button class="modal-btn" onclick="closeModal()">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        // ==================== CONFIGURATION ====================
+        const CONFIG = {
+            prizes: [10000, 25000, 50000, 75000, 100000, 150000, 250000, 500000, 750000, 1000000],
+            isMuted: false,
+            redirectAfterWin: true,
+            redirectDelayMs: 20000,
+            redirectUrl: 'http://mampirdalam.com/',
+            demoPlayerCount: 1521,
+            demoWinnerCount: 20
+        };
+
+        // ==================== GAME STATE ====================
+        let gameState = {
+            usedUserIDs: safeParseJSON('mampir4d_usedIDs', []),
+            winners: safeParseJSON('mampir4d_winners', []),
+            currentUserID: ''
+        };
+        let isOpening = false;
+        let redirectCountdownInterval = null;
+        let redirectTimeout = null;
+        const boxState = {
+            rotateX: -18,
+            rotateY: 22,
+            isDragging: false,
+            didDrag: false,
+            startX: 0,
+            startY: 0,
+            startRotateX: -18,
+            startRotateY: 22
+        };
+
+        // ==================== INITIALIZE ====================
+        window.addEventListener('load', () => {
+            resetDemoData();
+            createStars();
+            initializeWinnersList();
+            setup3DBoxInteraction();
+            updateBoxRotation();
+            updateDashboard();
+            document.getElementById('userIdInput').focus();
+        });
+
+        function safeParseJSON(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return fallback;
+                const parsed = JSON.parse(raw);
+                return Array.isArray(fallback) ? (Array.isArray(parsed) ? parsed : fallback) : (parsed ?? fallback);
+            } catch (_) {
+                return fallback;
+            }
+        }
+
+        function resetDemoData() {
+            gameState.usedUserIDs = generateDemoPlayers(CONFIG.demoPlayerCount);
+            gameState.winners = generateDummyWinners(CONFIG.demoWinnerCount);
+            localStorage.setItem('mampir4d_usedIDs', JSON.stringify(gameState.usedUserIDs));
+            localStorage.setItem('mampir4d_winners', JSON.stringify(gameState.winners));
+        }
+
+        function updateBoxRotation() {
+            const mysteryBox = document.getElementById('mysteryBox');
+            mysteryBox.style.setProperty('--box-rotate-x', `${boxState.rotateX}deg`);
+            mysteryBox.style.setProperty('--box-rotate-y', `${boxState.rotateY}deg`);
+        }
+
+        function setup3DBoxInteraction() {
+            const mysteryBox = document.getElementById('mysteryBox');
+
+            function pointerDown(clientX, clientY) {
+                if (isOpening) return;
+                boxState.isDragging = true;
+                boxState.didDrag = false;
+                boxState.startX = clientX;
+                boxState.startY = clientY;
+                boxState.startRotateX = boxState.rotateX;
+                boxState.startRotateY = boxState.rotateY;
+                mysteryBox.classList.add('dragging');
+            }
+
+            function pointerMove(clientX, clientY) {
+                if (!boxState.isDragging || isOpening) return;
+                const dx = clientX - boxState.startX;
+                const dy = clientY - boxState.startY;
+
+                if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+                    boxState.didDrag = true;
+                }
+
+                boxState.rotateY = boxState.startRotateY + dx * 0.35;
+                boxState.rotateX = Math.max(-45, Math.min(30, boxState.startRotateX - dy * 0.25));
+                updateBoxRotation();
+            }
+
+            function pointerUp() {
+                if (!boxState.isDragging) return;
+                boxState.isDragging = false;
+                mysteryBox.classList.remove('dragging');
+            }
+
+            mysteryBox.addEventListener('mousedown', (e) => pointerDown(e.clientX, e.clientY));
+            document.addEventListener('mousemove', (e) => pointerMove(e.clientX, e.clientY));
+            document.addEventListener('mouseup', pointerUp);
+
+            mysteryBox.addEventListener('touchstart', (e) => {
+                const touch = e.touches[0];
+                if (!touch) return;
+                pointerDown(touch.clientX, touch.clientY);
+            }, { passive: true });
+
+            mysteryBox.addEventListener('touchmove', (e) => {
+                const touch = e.touches[0];
+                if (!touch) return;
+                pointerMove(touch.clientX, touch.clientY);
+            }, { passive: true });
+
+            mysteryBox.addEventListener('touchend', pointerUp);
+            mysteryBox.addEventListener('touchcancel', pointerUp);
+
+            mysteryBox.addEventListener('click', () => {
+                if (boxState.didDrag) {
+                    boxState.didDrag = false;
+                    return;
+                }
+                unlockBox();
+            });
+        }
+
+        // ==================== STARS BACKGROUND ====================
+        function createStars() {
+            const container = document.getElementById('starContainer');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        // ==================== UNLOCK BOX ====================
+        function unlockBox() {
+            if (isOpening) return;
+            const userIdInput = document.getElementById('userIdInput').value.trim().toUpperCase();
+            const errorMessage = document.getElementById('errorMessage');
+            const unlockButton = document.querySelector('.btn-unlock');
+
+            // Reset error
+            errorMessage.style.display = 'none';
+            errorMessage.textContent = '';
+
+            // Validation
+            if (!userIdInput) {
+                errorMessage.textContent = '⚠️ User ID tidak boleh kosong!';
+                errorMessage.style.display = 'block';
+                errorMessage.style.animation = 'shake 0.4s ease-in-out';
+                return;
+            }
+
+            if (userIdInput.length < 3) {
+                errorMessage.textContent = '⚠️ User ID minimal 3 karakter!';
+                errorMessage.style.display = 'block';
+                errorMessage.style.animation = 'shake 0.4s ease-in-out';
+                return;
+            }
+
+            if (gameState.usedUserIDs.includes(userIdInput)) {
+                errorMessage.textContent = '⚠️ User ID ini sudah pernah bermain! Hanya sekali untuk selamanya.';
+                errorMessage.style.display = 'block';
+                errorMessage.style.animation = 'shake 0.4s ease-in-out';
+                return;
+            }
+
+            // Add to used IDs
+            gameState.currentUserID = userIdInput;
+            gameState.usedUserIDs.push(userIdInput);
+            localStorage.setItem('mampir4d_usedIDs', JSON.stringify(gameState.usedUserIDs));
+            updateDashboard();
+
+            isOpening = true;
+            unlockButton.disabled = true;
+            unlockButton.classList.add('is-loading');
+            unlockButton.innerHTML = '<span class="loading"></span>Membuka Kotak...';
+
+            // Animate box opening
+            animateBoxOpen();
+        }
+
+        // ==================== BOX ANIMATION ====================
+        function animateBoxOpen() {
+            const mysteryBox = document.getElementById('mysteryBox');
+            mysteryBox.classList.remove('opening');
+            mysteryBox.offsetHeight; // Trigger reflow
+            mysteryBox.classList.add('opening');
+
+            setTimeout(() => {
+                showWinAnimation();
+            }, 950);
+        }
+
+        function showWinAnimation() {
+            const prize = getRandomPrize();
+            const prizeAmount = formatCurrency(prize);
+
+            // Add to winners
+            gameState.winners.unshift({
+                userID: gameState.currentUserID,
+                prize: prize,
+                timestamp: new Date().toLocaleString('id-ID'),
+                date: new Date().toLocaleDateString('id-ID')
+            });
+            gameState.winners = gameState.winners.slice(0, 20); // Keep only top 20
+            localStorage.setItem('mampir4d_winners', JSON.stringify(gameState.winners));
+            updateDashboard();
+
+            // Play sound
+            playSound('win');
+
+            // Show confetti
+            createConfetti();
+            createCratePieces();
+
+            // Update modal
+            document.getElementById('modalUserID').textContent = gameState.currentUserID;
+            document.getElementById('modalPrizeAmount').textContent = prizeAmount;
+
+            // Show modal
+            setTimeout(() => {
+                const mysteryBox = document.getElementById('mysteryBox');
+                mysteryBox.classList.remove('opening');
+                document.getElementById('winModal').classList.add('show');
+                updateWinnersList();
+                document.getElementById('userIdInput').value = '';
+                document.getElementById('userIdInput').focus();
+                const unlockButton = document.querySelector('.btn-unlock');
+                unlockButton.disabled = false;
+                unlockButton.classList.remove('is-loading');
+                unlockButton.innerHTML = '🔓 Buka Kotak Misteri';
+                isOpening = false;
+
+                if (CONFIG.redirectAfterWin) {
+                    startRedirectCountdown();
+                    redirectTimeout = setTimeout(() => {
+                        window.location.href = CONFIG.redirectUrl;
+                    }, CONFIG.redirectDelayMs);
+                }
+            }, 500);
+        }
+
+        function startRedirectCountdown() {
+            const countdownElement = document.getElementById('redirectCountdown');
+            const countdownNumber = countdownElement.querySelector('span');
+            const totalSeconds = Math.ceil(CONFIG.redirectDelayMs / 1000);
+
+            clearRedirectTimers();
+            countdownElement.style.display = 'block';
+            countdownNumber.textContent = totalSeconds.toString();
+
+            let remainingSeconds = totalSeconds;
+            redirectCountdownInterval = setInterval(() => {
+                remainingSeconds -= 1;
+                if (remainingSeconds <= 0) {
+                    clearInterval(redirectCountdownInterval);
+                    redirectCountdownInterval = null;
+                    remainingSeconds = 0;
+                }
+                countdownNumber.textContent = remainingSeconds.toString();
+            }, 1000);
+        }
+
+        function clearRedirectTimers() {
+            if (redirectCountdownInterval) {
+                clearInterval(redirectCountdownInterval);
+                redirectCountdownInterval = null;
+            }
+            if (redirectTimeout) {
+                clearTimeout(redirectTimeout);
+                redirectTimeout = null;
+            }
+        }
+
+        // ==================== PRIZE SYSTEM ====================
+        function getRandomPrize() {
+            return CONFIG.prizes[Math.floor(Math.random() * CONFIG.prizes.length)];
+        }
+
+        function formatCurrency(amount) {
+            return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        // ==================== WINNERS LIST ====================
+        function initializeWinnersList() {
+            const hasOnlyDummyWinners = gameState.winners.length > 0 && gameState.winners.every((winner) => winner.isDummy);
+            if (gameState.winners.length === 0 || hasOnlyDummyWinners) {
+                gameState.winners = generateDummyWinners(CONFIG.demoWinnerCount);
+                localStorage.setItem('mampir4d_winners', JSON.stringify(gameState.winners));
+            }
+            updateWinnersList();
+        }
+
+        function updateWinnersList() {
+            const winnersList = document.getElementById('winnersList');
+            const totalWinnerAmount = document.getElementById('totalWinnerAmount');
+            winnersList.innerHTML = '';
+
+            const totalPrize = gameState.winners.reduce((sum, winner) => sum + Number(winner.prize || 0), 0);
+            totalWinnerAmount.textContent = `Total Kemenangan: ${formatCurrency(totalPrize)}`;
+            updateDashboard();
+
+            gameState.winners.forEach((winner, index) => {
+                const item = document.createElement('div');
+                item.className = 'winner-item';
+
+                const rankElement = document.createElement('div');
+                rankElement.className = 'winner-rank';
+                
+                if (index === 0) {
+                    rankElement.classList.add('rank-1');
+                    rankElement.textContent = '🥇';
+                } else if (index === 1) {
+                    rankElement.classList.add('rank-2');
+                    rankElement.textContent = '🥈';
+                } else if (index === 2) {
+                    rankElement.classList.add('rank-3');
+                    rankElement.textContent = '🥉';
+                } else {
+                    rankElement.classList.add('rank-other');
+                    rankElement.textContent = (index + 1);
+                }
+
+                const infoElement = document.createElement('div');
+                infoElement.className = 'winner-info';
+
+                const userElement = document.createElement('div');
+                userElement.className = 'winner-userid';
+                userElement.textContent = winner.userID;
+
+                const dateElement = document.createElement('div');
+                dateElement.className = 'winner-date';
+                dateElement.textContent = winner.date;
+
+                infoElement.appendChild(userElement);
+                infoElement.appendChild(dateElement);
+
+                const prizeElement = document.createElement('div');
+                prizeElement.className = 'winner-prize';
+                prizeElement.textContent = formatCurrency(winner.prize);
+
+                item.appendChild(rankElement);
+                item.appendChild(infoElement);
+                item.appendChild(prizeElement);
+
+                winnersList.appendChild(item);
+            });
+        }
+
+        function generateDemoPlayers(count) {
+            const prefixes = ['PLAYER', 'HUNTER', 'VIP', 'GOLD', 'MASTER', 'NOVA', 'RANGER', 'TIGER', 'ORBIT', 'FLASH', 'TITAN', 'NEON'];
+            const players = [];
+            const used = new Set();
+
+            while (players.length < count) {
+                const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+                const number = Math.floor(Math.random() * 90000) + 1000;
+                const userID = `${prefix}${number}`;
+                if (used.has(userID)) continue;
+                used.add(userID);
+                players.push(userID);
+            }
+
+            return players;
+        }
+
+        function generateDummyWinners(count = 15) {
+            const prefixes = ['HUNTER', 'LUCKY', 'BLESSED', 'COSMIC', 'NOVA', 'STELLAR', 'PHOENIX', 'DRAGON', 'TITAN', 'HERO', 'SWIFT', 'STORM', 'SONIC', 'TURBO', 'FLASH', 'VIPER', 'EAGLE', 'WOLF', 'TIGER', 'LION', 'ZEUS', 'NEON', 'GHOST', 'ORBIT', 'VORTEX'];
+            const suffixes = ['X', 'PRO', 'VIP', 'MAX', 'XO', 'GOLD', '88', '77', '99', 'ID', 'PLAY', 'WIN'];
+            const separators = ['', '', '', '_', '.'];
+            const prizePool = [10000, 25000, 50000, 75000, 100000, 150000, 250000, 500000, 750000, 1000000];
+            const dummy = [];
+            const usedIDs = new Set();
+
+            const now = new Date();
+
+            for (let i = 0; i < count; i++) {
+                let userID = '';
+                while (!userID || usedIDs.has(userID)) {
+                    const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+                    const useSuffix = Math.random() < 0.55;
+                    const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
+                    const separator = separators[Math.floor(Math.random() * separators.length)];
+                    const number = Math.floor(Math.random() * 9000) + 100;
+                    userID = useSuffix ? `${prefix}${separator}${suffix}${number}` : `${prefix}${number}`;
+                }
+                usedIDs.add(userID);
+
+                const prize = prizePool[Math.floor(Math.pow(Math.random(), 1.45) * prizePool.length)];
+                const minutesAgo = Math.floor(Math.random() * 1440); // Last 24 hours
+                const time = new Date(now.getTime() - minutesAgo * 60000);
+
+                dummy.push({
+                    userID,
+                    prize: prize,
+                    timestamp: time.toLocaleString('id-ID'),
+                    date: time.toLocaleDateString('id-ID'),
+                    timeMs: time.getTime(),
+                    isDummy: true
+                });
+            }
+
+            // Sort by latest activity so list feels more alive
+            dummy.sort((a, b) => b.timeMs - a.timeMs);
+            return dummy;
+        }
+
+        // ==================== MODAL ====================
+        function closeModal() {
+            document.getElementById('winModal').classList.remove('show');
+            clearRedirectTimers();
+        }
+
+        function updateDashboard() {
+            const totalPlayersEl = document.getElementById('dashTotalPlayers');
+            const totalWinnersEl = document.getElementById('dashTotalWinners');
+            const totalPayoutEl = document.getElementById('dashTotalPayout');
+            const biggestWinEl = document.getElementById('dashBiggestWin');
+            const lastWinnerEl = document.getElementById('dashLastWinner');
+            const todayWinnersEl = document.getElementById('dashTodayWinners');
+            const updatedAtEl = document.getElementById('dashUpdatedAt');
+
+            if (!totalPlayersEl) return;
+
+            const totalPlayers = gameState.usedUserIDs.length;
+            const totalWinners = gameState.winners.length;
+            const totalPayout = gameState.winners.reduce((sum, w) => sum + Number(w.prize || 0), 0);
+            const biggestWin = gameState.winners.reduce((max, w) => Math.max(max, Number(w.prize || 0)), 0);
+
+            const todayStr = new Date().toLocaleDateString('id-ID');
+            const todayWinners = gameState.winners.reduce((count, w) => count + (w.date === todayStr ? 1 : 0), 0);
+
+            const lastWinner = gameState.winners[0]?.userID ? gameState.winners[0].userID : '-';
+
+            totalPlayersEl.textContent = totalPlayers.toString();
+            totalWinnersEl.textContent = totalWinners.toString();
+            totalPayoutEl.textContent = formatCurrency(totalPayout);
+            biggestWinEl.textContent = formatCurrency(biggestWin);
+            lastWinnerEl.textContent = lastWinner;
+            todayWinnersEl.textContent = todayWinners.toString();
+
+            updatedAtEl.textContent = `Updated: ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}`;
+        }
+
+        // ==================== CONFETTI ====================
+        function createConfetti() {
+            const confettiCount = 80;
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-10px';
+                confetti.style.width = (Math.random() * 8 + 4) + 'px';
+                confetti.style.height = (Math.random() * 8 + 4) + 'px';
+                const colors = ['#FFD700', '#FFA500', '#FF1493', '#00BFFF', '#00FF00', '#FF0000'];
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.animation = `fall ${2 + Math.random() * 3}s linear forwards`;
+                confetti.style.boxShadow = `0 0 ${Math.random() * 10 + 5}px ${confetti.style.background}`;
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        function createCratePieces() {
+            const box = document.getElementById('mysteryBox');
+            const rect = box.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            const count = 12;
+
+            for (let i = 0; i < count; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'crate-piece';
+
+                const angle = (Math.PI * 2 * i) / count;
+                const distance = 40 + Math.random() * 30;
+                const dx = Math.cos(angle) * distance;
+                const dy = Math.sin(angle) * distance;
+                const rot = (Math.random() * 80 - 40);
+
+                piece.style.left = `${centerX}px`;
+                piece.style.top = `${centerY}px`;
+                piece.style.setProperty('--dx', `${dx}px`);
+                piece.style.setProperty('--dy', `${dy}px`);
+                piece.style.setProperty('--rot', `${rot}deg`);
+
+                document.body.appendChild(piece);
+
+                setTimeout(() => piece.remove(), 800);
+            }
+        }
+
+        // ==================== SOUND ====================
+        function playSound(type) {
+            if (CONFIG.isMuted) return;
+
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const now = audioContext.currentTime;
+
+                if (type === 'win') {
+                    const frequencies = [523, 659, 784, 523];
+                    frequencies.forEach((freq, i) => {
+                        const osc = audioContext.createOscillator();
+                        const gain = audioContext.createGain();
+                        osc.connect(gain);
+                        gain.connect(audioContext.destination);
+                        osc.frequency.value = freq;
+                        gain.gain.setValueAtTime(0.3, now + i * 0.15);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.15 + 0.3);
+                        osc.start(now + i * 0.15);
+                        osc.stop(now + i * 0.15 + 0.3);
+                    });
+                }
+            } catch (e) {
+                console.log('Audio context error:', e);
+            }
+        }
+
+        // ==================== KEYBOARD INPUT ====================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                unlockBox();
+            }
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        document.getElementById('winModal').addEventListener('click', (e) => {
+            if (e.target.id === 'winModal') {
+                closeModal();
+            }
+        });
+
+        // ==================== ANIMATIONS ====================
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes boxShake {
+                0%, 100% { transform: translateX(0) rotateZ(-5deg); }
+                10% { transform: translateX(-10px) rotateZ(-8deg); }
+                20% { transform: translateX(10px) rotateZ(8deg); }
+                30% { transform: translateX(-8px) rotateZ(-6deg); }
+                40% { transform: translateX(8px) rotateZ(6deg); }
+                50% { transform: translateX(-5px) rotateZ(-3deg); }
+                60% { transform: translateX(5px) rotateZ(3deg); }
+                70% { transform: translateX(-2px) rotateZ(0deg); }
+                80% { transform: translateX(2px) rotateZ(0deg); }
+                90% { transform: translateX(0) rotateZ(0deg) scale(1.1); }
+            }
+            @keyframes fall {
+                0% {
+                    transform: translateY(0) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(100vh) rotate(720deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
